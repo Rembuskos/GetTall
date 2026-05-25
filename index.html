@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ADUMU">
+<title>ADUMU</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%232d8a4e'/%3E%3Ctext x='90' y='125' font-size='110' font-family='Arial Black' font-weight='900' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bo:#f5f0e8;--in:#0a0a0a;--gr:#2d8a4e;--st:#888;--la:#ddd8cc;--grit:#1a1a1a;--cd:#fff;
+--st2:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+[data-dark]{--bo:#0a0f0c;--in:#e8f0eb;--gr:#3aaf63;--st:#6a7a6e;--la:#1a2a20;--grit:#cce0d4;--cd:#0f1a14}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bo);color:var(--in);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button{-webkit-appearance:none;font-family:inherit;touch-action:manipulation;cursor:pointer;border:none}
+input{-webkit-appearance:none;font-family:inherit}
+#jsblock{position:fixed;top:0;left:0;width:100%;height:100%;background:#f5f0e8;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+z-index:9999;padding:40px 24px;text-align:center;font-family:Arial,sans-serif}
+#jsblock h1{font-size:48px;font-weight:900;color:#2d8a4e;margin-bottom:6px}
+#jsblock p{color:#888;font-size:12px;letter-spacing:1px;margin-bottom:28px}
+#jsblock .steps{border:2px solid #2d8a4e;padding:20px;max-width:280px;width:100%;text-align:left;margin-bottom:20px}
+#jsblock .steps div{font-size:14px;color:#0a0a0a;padding:8px 0;border-bottom:1px solid #eee;line-height:1.4}
+#jsblock .steps div:last-child{border:none}
+#jsblock .steps span{color:#2d8a4e;font-weight:900;margin-right:8px}
+#app{min-height:100vh;background:var(--bo);color:var(--in);
+font-family:Arial,Helvetica,sans-serif;
+padding:calc(14px + var(--st2)) 16px calc(20px + var(--sb));
+max-width:480px;margin:0 auto;transition:background .25s,color .25s}
+.D{font-family:'Arial Black','Arial Bold',Arial,sans-serif;letter-spacing:-1px;text-transform:uppercase}
+.M{font-family:Menlo,'Courier New',monospace}
+.nav{display:flex;border-bottom:1px solid var(--la);margin-bottom:18px}
+.nt{flex:1;padding:13px 4px;background:transparent;border:none;border-bottom:2px solid transparent;
+font-family:Menlo,'Courier New',monospace;font-size:11px;font-weight:700;letter-spacing:2px;
+color:var(--st);min-height:44px}
+.nt.on{color:var(--in);border-bottom-color:var(--gr)}
+.pb{height:5px;background:var(--la);margin-bottom:18px;overflow:hidden}
+.pf{height:100%;background:var(--gr);transition:width .4s}
+.pc{background:var(--in);color:var(--bo);padding:16px;position:relative;overflow:hidden;margin-bottom:16px;border:2px solid var(--in)}
+.dc{width:100%;background:transparent;border:2px solid var(--in);padding:13px;display:flex;
+align-items:center;gap:13px;text-align:left;color:var(--in);min-height:62px;
+transition:opacity .15s;margin-bottom:6px}
+.dc:active{opacity:.7}
+.dc.td{background:var(--gr);border-color:var(--gr);color:#fff}
+.dc.dn{opacity:.6;background:var(--la)}
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:18px}
+.wb{padding:14px 0;background:transparent;color:var(--in);border:2px solid var(--in);
+font-family:'Arial Black',Arial,sans-serif;font-size:17px;min-height:48px}
+.wb.on{background:var(--in);color:var(--bo)}
+.exr{padding:14px 0;border-bottom:1px solid var(--la);transition:opacity .2s}
+.exr.ck{opacity:.5}
+.exh{display:flex;align-items:flex-start;gap:12px;cursor:pointer;margin-bottom:10px}
+.cb{width:28px;height:28px;border:2px solid var(--in);flex-shrink:0;display:flex;
+align-items:center;justify-content:center;transition:all .15s;margin-top:1px;border-radius:50%}
+.cb.on{background:var(--gr);border-color:var(--gr)}
+.dg{background:var(--cd);border:1px solid var(--la);display:flex;height:104px;margin-left:40px}
+.da{flex-shrink:0;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--la);padding:4px}
+.dp{flex:1;display:flex}
+.dph{flex:1;position:relative}
+.dph:not(:last-child){border-right:1px dashed var(--la)}
+.btn{background:var(--in);color:var(--bo);padding:15px 18px;
+font-family:Menlo,'Courier New',monospace;font-size:12px;font-weight:700;
+letter-spacing:2px;min-height:48px;border:none}
+.btn:active{opacity:.7}
+.btn.pr{background:var(--gr);color:#fff}
+.btn.ol{background:transparent;color:var(--in);border:2px solid var(--in)}
+.btn.gh{background:transparent;color:var(--st);border:none;
+font-family:Menlo,'Courier New',monospace;font-size:11px;letter-spacing:2px;padding:8px 0}
+.tg{width:44px;height:26px;border:2px solid var(--in);background:var(--bo);position:relative;flex-shrink:0}
+.tk{width:18px;height:18px;background:var(--in);position:absolute;top:2px;left:2px;
+transition:left .2s;display:flex;align-items:center;justify-content:center}
+.tk.on{left:20px}
+.dot{width:7px;height:7px;background:var(--la);display:inline-block;margin-right:3px;border-radius:50%}
+.dot.on{background:var(--gr)}
+.toast{position:fixed;bottom:calc(20px + var(--sb));left:50%;
+transform:translateX(-50%) translateY(16px);
+background:var(--in);color:var(--bo);
+font-family:Menlo,'Courier New',monospace;font-size:11px;letter-spacing:2px;
+padding:12px 20px;opacity:0;transition:opacity .2s,transform .2s;
+pointer-events:none;white-space:nowrap;z-index:999}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* tracker styles */
+.entry-row{padding:12px 0;border-bottom:1px solid var(--la);display:flex;align-items:center;gap:10px}
+.pb-badge{background:var(--gr);color:#fff;font-family:Menlo,monospace;font-size:9px;padding:2px 6px;letter-spacing:1px;flex-shrink:0}
+.bar-wrap{height:5px;background:var(--la);overflow:hidden;margin-top:4px}
+.bar-fill{height:100%;background:var(--gr);transition:width .4s}
+.info-card{background:var(--cd);border:1px solid var(--la);padding:14px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="jsblock">
+  <h1>ADUMU</h1>
+  <p>MAASAI GROWTH SYSTEM</p>
+  <div class="steps">
+    <div><span>1</span>Tap the <b>Share</b> icon below &#8599;</div>
+    <div><span>2</span>Tap <b>Open in Safari</b></div>
+    <div><span>3</span>In Safari: Share &#8594; <b>Add to Home Screen</b></div>
+  </div>
+  <p style="font-size:11px;color:#aaa">Installs as a standalone app with no browser chrome</p>
+</div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+// ── SVG HELPERS ───────────────────────────────────────────────────────────────
+var GR = '#2d8a4e';
+var BK = '#111';
+
+function L(x1,y1,x2,y2,c,w){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||BK)+'" stroke-width="'+(w||0.7)+'"/>'; }
+function H(x,y){ return '<circle cx="'+x+'" cy="'+y+'" r="2.5" fill="none" stroke="'+BK+'" stroke-width="0.7"/>'; }
+function G(x1,y1,x2,y2){ return L(x1,y1,x2,y2,GR,1.1); }
+function R(x,y,w,h,f){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(f||GR)+'"/>'; }
+function C(cx,cy,r,f,s,sw){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(f||'none')+'" stroke="'+(s||BK)+'" stroke-width="'+(sw||0.7)+'"/>'; }
+
+function badge(n,x,y){
+  return C(x,y,3.5,BK,'none',0)+'<text x="'+x+'" y="'+(y+1.2)+'" font-size="4" fill="#f5f0e8" text-anchor="middle" font-family="monospace">'+n+'</text>';
+}
+
+function buildPose(p){
+  var g = '';
+  if(p == 'stand_tall'){
+    // Perfect upright posture
+    g += H(15,8);
+    g += L(15,10.5,15,38);
+    g += G(15,38,13,58); // left leg straight
+    g += G(15,38,17,58); // right leg
+    g += L(13,58,13,68); g += L(17,58,17,68);
+    g += L(15,18,11,30); g += L(15,18,19,30);
+    // vertical alignment dots
+    g += '<circle cx="15" cy="5" r="1" fill="'+GR+'"/>';
+    g += '<circle cx="15" cy="38" r="1" fill="'+GR+'"/>';
+    g += '<circle cx="15" cy="68" r="1" fill="'+GR+'"/>';
+    g += '<line x1="15" y1="5" x2="15" y2="68" stroke="'+GR+'" stroke-width="0.3" stroke-dasharray="1 1"/>';
+  } else if(p == 'slouch'){
+    // Rounded back posture - before
+    g += H(10,14);
+    g += '<path d="M 12 16 Q 20 22 18 38" fill="none" stroke="'+BK+'" stroke-width="0.7"/>';
+    g += L(18,38,15,58); g += L(18,38,20,55);
+    g += L(15,58,14,68); g += L(20,55,21,68);
+    g += L(12,20,8,30); g += L(14,20,20,28);
+  } else if(p == 'hang'){
+    // Dead hang from bar
+    g += '<line x1="5" y1="6" x2="25" y2="6" stroke="'+BK+'" stroke-width="1.2"/>';
+    g += L(11,6,11,12); g += L(19,6,19,12);
+    g += H(15,18);
+    g += L(15,20.5,15,46);
+    g += G(15,46,13,64); g += G(15,46,17,64);
+    g += L(13,64,13,68); g += L(17,64,17,68);
+    g += L(15,26,12,36); g += L(15,26,18,36);
+  } else if(p == 'hang_knee'){
+    // Hang with knees tucked
+    g += '<line x1="5" y1="6" x2="25" y2="6" stroke="'+BK+'" stroke-width="1.2"/>';
+    g += L(11,6,11,12); g += L(19,6,19,12);
+    g += H(15,18);
+    g += L(15,20.5,15,46);
+    g += G(15,46,8,54); // left knee up
+    g += G(8,54,10,64);
+    g += G(15,46,22,54); // right knee up
+    g += G(22,54,20,64);
+    g += L(15,26,12,36); g += L(15,26,18,36);
+  } else if(p == 'adumu_prep'){
+    // Maasai jump - preparation, slight crouch
+    g += H(15,14);
+    g += L(15,16.5,15,38);
+    g += L(15,38,12,52); g += L(12,52,12,68);
+    g += L(15,38,18,52); g += L(18,52,18,68);
+    g += G(15,22,10,34); // arms raised slightly
+    g += G(15,22,20,34);
+  } else if(p == 'adumu_air'){
+    // Maasai jump - in the air, body straight, arms up
+    g += H(15,6);
+    g += L(15,8.5,15,34);
+    g += G(15,34,13,48); g += G(13,48,14,56);
+    g += G(15,34,17,48); g += G(17,48,16,56);
+    g += G(15,14,10,4); // arms UP
+    g += G(15,14,20,4);
+  } else if(p == 'cobra'){
+    // Cobra stretch - prone, arms push up
+    g += H(5,28);
+    g += L(6,30,26,42);
+    g += L(26,42,26,68);
+    g += L(24,40,22,68);
+    g += G(6,30,3,18); // arms pushing up
+    g += G(8,32,6,20);
+  } else if(p == 'cobra_up'){
+    g += H(5,18);
+    g += '<path d="M 7 20 Q 12 22 16 34" fill="none" stroke="'+BK+'" stroke-width="0.7"/>';
+    g += L(16,34,18,55); g += L(16,34,22,52);
+    g += L(18,55,17,68); g += L(22,52,24,68);
+    g += G(7,22,3,12); g += G(9,23,8,12);
+  } else if(p == 'cat_round'){
+    // Cat-cow rounded back
+    g += H(5,28);
+    g += '<path d="M 7 28 Q 15 18 26 28" fill="none" stroke="'+GR+'" stroke-width="1.1"/>';
+    g += L(7,28,6,48); g += L(26,28,27,48);
+    g += L(6,48,5,62); g += L(6,48,8,62);
+    g += L(27,48,26,62); g += L(27,48,29,62);
+    g += L(7,28,4,20); g += L(7,28,8,18);
+    g += L(26,28,29,20); g += L(26,28,25,18);
+  } else if(p == 'cat_arch'){
+    g += H(5,32);
+    g += '<path d="M 7 30 Q 15 40 26 30" fill="none" stroke="'+BK+'" stroke-width="0.7"/>';
+    g += L(7,30,6,48); g += L(26,30,27,48);
+    g += L(6,48,5,62); g += L(6,48,8,62);
+    g += L(27,48,26,62); g += L(27,48,29,62);
+    g += L(7,30,4,22); g += L(7,30,8,20);
+    g += L(26,30,29,22); g += L(26,30,25,20);
+  } else if(p == 'wall_stand'){
+    // Standing against wall, spine alignment
+    g += '<line x1="28" y1="2" x2="28" y2="68" stroke="'+BK+'" stroke-width="1.2"/>';
+    g += H(15,10);
+    g += L(15,12.5,15,40); g += L(15,40,13,60); g += L(15,40,17,60);
+    g += L(13,60,13,68); g += L(17,60,17,68);
+    g += L(15,18,11,32); g += L(15,18,19,32);
+    // contact points on wall
+    g += C(27,12,2,GR,'none',0); g += C(27,28,2,GR,'none',0); g += C(27,40,2,GR,'none',0); g += C(27,62,2,GR,'none',0);
+    g += L(15,12,27,12,GR,0.5); g += L(19,32,27,28,GR,0.5); g += L(15,40,27,40,GR,0.5);
+  } else if(p == 'spine_twist'){
+    // Seated spinal twist
+    g += H(15,16);
+    g += '<path d="M 15 18 Q 20 28 12 38" fill="none" stroke="'+GR+'" stroke-width="1.1"/>';
+    g += L(12,38,10,56); g += L(12,38,18,52);
+    g += L(10,56,10,68); g += L(18,52,22,68);
+    g += G(15,24,26,20); // arm twist
+    g += L(15,24,5,28);
+  } else if(p == 'forward_fold'){
+    // Standing forward fold
+    g += H(15,14);
+    g += '<path d="M 15 16 Q 15 28 15 38" fill="none" stroke="'+BK+'" stroke-width="0.7"/>';
+    g += L(15,38,13,58); g += L(15,38,17,58);
+    g += L(13,58,13,68); g += L(17,58,17,68);
+    g += G(15,22,8,38); g += G(15,22,22,38);
+    // hands near floor
+    g += C(8,40,1.5,GR,'none',0); g += C(22,40,1.5,GR,'none',0);
+  } else if(p == 'bridge_up'){
+    g += H(4,56);
+    g += L(6,56,20,40); g += G(20,40,26,44);
+    g += L(26,44,28,62); g += L(28,62,28,68);
+    g += L(8,60,18,62);
+  } else if(p == 'child_pose'){
+    // Child pose - spine stretch
+    g += H(5,30);
+    g += L(6,32,22,42);
+    g += L(22,42,20,62); g += L(22,42,24,62);
+    g += L(20,62,19,68); g += L(24,62,25,68);
+    g += G(6,32,2,48); g += G(8,34,4,50);
+  } else if(p == 'squat_deep'){
+    g += H(15,14);
+    g += L(15,16.5,15,34);
+    g += L(15,34,9,44); g += L(9,44,10,60); g += L(10,60,10,68);
+    g += L(15,34,21,44); g += L(21,44,20,60); g += L(20,60,20,68);
+    g += G(15,20,10,32); g += G(15,20,20,32);
+  } else if(p == 'lunge_low'){
+    g += H(15,16);
+    g += L(15,18.5,15,38);
+    g += G(15,38,22,52); g += G(22,52,22,68);
+    g += L(15,38,8,50); g += L(8,50,4,68);
+    g += L(15,24,10,36); g += L(15,24,20,36);
+  } else if(p == 'superman'){
+    // Superman pose - spinal extension
+    g += H(15,20);
+    g += L(15,22,15,46);
+    g += G(15,22,4,18); g += G(15,22,26,18); // arms extended
+    g += G(15,46,8,54); g += G(15,46,22,54); // legs extended
+  } else if(p == 'side_stretch'){
+    g += H(15,10);
+    g += '<path d="M 15 12 Q 22 24 20 42" fill="none" stroke="'+GR+'" stroke-width="1.1"/>';
+    g += L(20,42,18,60); g += L(18,60,17,68);
+    g += G(15,16,20,4); // arm reach over head
+    g += L(15,16,10,28);
+    g += G(20,42,22,60); g += G(22,60,23,68);
+  } else if(p == 'hip_flexor'){
+    // Kneeling hip flexor stretch
+    g += H(10,16);
+    g += L(10,18.5,10,40);
+    g += G(10,40,22,48); g += G(22,48,22,60); g += G(22,60,22,68);
+    g += L(10,40,8,62); g += L(8,62,4,68);
+    g += L(10,24,6,36); g += L(10,24,14,36);
+    // floor line
+    g += L(2,68,28,68,BK,0.4);
+  } else if(p == 'neck_tilt'){
+    // Neck stretch
+    g += H(15,10);
+    g += '<path d="M 14 12 Q 10 15 12 18" fill="none" stroke="'+GR+'" stroke-width="1.1"/>';
+    g += L(12,18,12,40); g += L(12,40,10,60); g += L(12,40,14,60);
+    g += L(10,60,10,68); g += L(14,60,14,68);
+    g += L(12,22,8,34); g += L(12,22,16,34);
+    g += G(15,10,24,8); // hand on head
+  } else if(p == 'walk_upright'){
+    g += H(15,8);
+    g += L(15,10.5,15,36);
+    g += G(15,36,11,54); g += G(11,54,13,68);
+    g += L(15,36,19,52); g += L(19,52,21,68);
+    g += G(15,18,22,14); g += L(15,18,8,28);
+  } else if(p == 'sleep_straight'){
+    // Sleeping straight on back
+    g += H(4,54);
+    g += L(6,54,28,58);
+    g += L(28,58,28,62); g += L(26,57,25,62);
+    g += L(8,56,10,48); g += L(12,57,14,50);
+    // pillow
+    g += R(2,48,8,6,'#ddd');
+    // Zzz
+    g += '<text x="20" y="42" font-size="6" fill="'+GR+'" font-family="Arial" font-weight="900">z</text>';
+    g += '<text x="24" y="36" font-size="5" fill="'+GR+'" font-family="Arial" font-weight="900">z</text>';
+  } else if(p == 'plank'){
+    g += H(5,36);
+    g += G(7,38,28,46);
+    g += L(6,38,5,54); g += L(5,54,11,54);
+    g += L(28,46,30,58);
+  } else if(p == 'reach_up'){
+    // Overhead reach / ceiling reach
+    g += H(15,18);
+    g += L(15,20.5,15,46);
+    g += L(15,46,13,62); g += L(13,62,13,68);
+    g += L(15,46,17,62); g += L(17,62,17,68);
+    g += G(15,26,10,8); // left arm up
+    g += G(15,26,20,8); // right arm up
+    // target dot above
+    g += C(15,4,2,GR,'none',0);
+  } else {
+    g += H(15,10)+L(15,12.5,15,40)+L(15,40,13,60)+L(15,40,17,60)+L(13,60,13,68)+L(17,60,17,68)+L(15,18,11,33)+L(15,18,19,33);
+  }
+  return g;
+}
+
+function phaseSVG(poseKey, flip){
+  var body = buildPose(poseKey);
+  var tf = flip ? 'translate(30,0) scale(-1,1)' : '';
+  return '<svg viewBox="0 0 30 76" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">'
+    + '<line x1="0" y1="68" x2="30" y2="68" stroke="'+BK+'" stroke-width="0.4"/>'
+    + (tf ? '<g transform="'+tf+'">'+body+'</g>' : body)
+    + '</svg>';
+}
+
+function anatomySVG(parts){
+  // Simple body outline with highlighted regions
+  function mc(m){ for(var i=0;i<parts.length;i++){if(parts[i]==m)return GR;} return '#ccc'; }
+  function mo(m){ for(var i=0;i<parts.length;i++){if(parts[i]==m)return 1;} return 0.2; }
+  var g = '';
+  // outline
+  g += C(9,10,2.5,'none','#aaa',0.4);
+  g += '<path d="M 6 13 Q 5 16 5.5 20 L 5 30 Q 5 33 6 36 L 5.5 42 Q 5.5 45 6 48 L 12 48 Q 12.5 45 12.5 42 L 12 36 Q 13 33 13 30 L 12.5 20 Q 13 16 12 13 Z" fill="none" stroke="#aaa" stroke-width="0.4"/>';
+  g += '<path d="M 6 14 Q 3 18 2.5 26 Q 2 33 2.5 40" fill="none" stroke="#aaa" stroke-width="0.4"/>';
+  g += '<path d="M 12 14 Q 15 18 15.5 26 Q 16 33 15.5 40" fill="none" stroke="#aaa" stroke-width="0.4"/>';
+  g += '<path d="M 6 48 Q 5.5 56 6 65" fill="none" stroke="#aaa" stroke-width="0.4"/>';
+  g += '<path d="M 12 48 Q 12.5 56 12 65" fill="none" stroke="#aaa" stroke-width="0.4"/>';
+  // spine
+  g += '<rect x="8" y="14" width="2" height="34" fill="'+mc('spine')+'" opacity="'+mo('spine')+'"/>';
+  // neck
+  g += '<rect x="7.5" y="10" width="3" height="3" fill="'+mc('neck')+'" opacity="'+mo('neck')+'"/>';
+  // shoulders
+  g += C(5,14,1.5,mc('shoulders'),'none',0)+'<circle cx="5" cy="14" r="1.5" fill="'+mc('shoulders')+'" opacity="'+mo('shoulders')+'"/>';
+  g += C(13,14,1.5,mc('shoulders'),'none',0)+'<circle cx="13" cy="14" r="1.5" fill="'+mc('shoulders')+'" opacity="'+mo('shoulders')+'"/>';
+  // core
+  g += '<rect x="6.5" y="25" width="5" height="10" fill="'+mc('core')+'" opacity="'+mo('core')+'"/>';
+  // hips
+  g += '<rect x="6" y="38" width="6" height="6" fill="'+mc('hips')+'" opacity="'+mo('hips')+'"/>';
+  // legs
+  g += '<ellipse cx="6.5" cy="54" rx="1.4" ry="4" fill="'+mc('legs')+'" opacity="'+mo('legs')+'"/>';
+  g += '<ellipse cx="11.5" cy="54" rx="1.4" ry="4" fill="'+mc('legs')+'" opacity="'+mo('legs')+'"/>';
+  // calves
+  g += '<ellipse cx="6.5" cy="63" rx="1" ry="2.5" fill="'+mc('calves')+'" opacity="'+mo('calves')+'"/>';
+  g += '<ellipse cx="11.5" cy="63" rx="1" ry="2.5" fill="'+mc('calves')+'" opacity="'+mo('calves')+'"/>';
+  // arms
+  g += '<ellipse cx="3" cy="22" rx="1" ry="3" fill="'+mc('arms')+'" opacity="'+mo('arms')+'"/>';
+  g += '<ellipse cx="15" cy="22" rx="1" ry="3" fill="'+mc('arms')+'" opacity="'+mo('arms')+'"/>';
+  return '<svg viewBox="0 0 18 74" xmlns="http://www.w3.org/2000/svg" style="height:92px;width:20px" preserveAspectRatio="xMidYMid meet">'+g+'</svg>';
+}
+
+// Diagram cache
+var DCACHE = {};
+var DSPECS = {
+  'Adumu Jump':         {m:['legs','calves','spine'],p:['adumu_prep','adumu_air']},
+  'Adumu Prep':         {m:['legs','calves'],p:['adumu_prep','adumu_air']},
+  'Dead Hang':          {m:['spine','shoulders','arms'],p:['hang','hang']},
+  'Tuck Hang':          {m:['spine','core','arms'],p:['hang','hang_knee']},
+  'Cobra Stretch':      {m:['spine','core'],p:['cobra','cobra_up']},
+  'Cat-Cow':            {m:['spine','core'],p:['cat_round','cat_arch']},
+  'Wall Stand':         {m:['spine','neck','shoulders'],p:['wall_stand','wall_stand']},
+  'Spinal Twist':       {m:['spine','core','hips'],p:['spine_twist','spine_twist',true]},
+  'Forward Fold':       {m:['spine','legs','hips'],p:['forward_fold','forward_fold']},
+  'Glute Bridge':       {m:['spine','hips','legs'],p:['bridge_up','bridge_up']},
+  'Child Pose':         {m:['spine','hips','shoulders'],p:['child_pose','child_pose']},
+  'Deep Squat':         {m:['hips','legs','spine'],p:['squat_deep','squat_deep']},
+  'Low Lunge':          {m:['hips','legs','spine'],p:['lunge_low','lunge_low',true]},
+  'Superman Hold':      {m:['spine','shoulders','legs'],p:['superman','superman']},
+  'Side Stretch':       {m:['spine','core','shoulders'],p:['side_stretch','side_stretch',true]},
+  'Hip Flexor Stretch': {m:['hips','legs','spine'],p:['hip_flexor','hip_flexor',true]},
+  'Neck Stretch':       {m:['neck','shoulders','spine'],p:['neck_tilt','neck_tilt',true]},
+  'Tall Posture Walk':  {m:['spine','core','shoulders'],p:['walk_upright','walk_upright',true]},
+  'Sleep Position':     {m:['spine','neck'],p:['sleep_straight','sleep_straight']},
+  'Plank Hold':         {m:['core','spine','shoulders'],p:['plank','plank']},
+  'Overhead Reach':     {m:['spine','shoulders','arms'],p:['reach_up','reach_up']},
+  'Posture Reset':      {m:['spine','neck','shoulders'],p:['stand_tall','stand_tall']},
+  'Warm-Up':            {m:['legs','core'],p:['adumu_prep','walk_upright']},
+  'Cooldown':           {m:['spine','hips'],p:['forward_fold','child_pose']},
+  'Easy Movement':      {m:['legs','spine'],p:['walk_upright','walk_upright',true]},
+};
+
+function getDiagram(name){
+  if(DCACHE[name]) return DCACHE[name];
+  var spec = DSPECS[name];
+  if(!spec){
+    DCACHE[name] = '<div style="height:104px;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:9px;color:#888">'+name+'</div>';
+    return DCACHE[name];
+  }
+  var p1 = phaseSVG(spec.p[0], false);
+  var p2 = phaseSVG(spec.p[1], spec.p[2]||false);
+  var anat = anatomySVG(spec.m);
+  var b1 = badge(1,3,73); var b2 = badge(2,3,73);
+  DCACHE[name] = '<div class="dg">'
+    + '<div class="da" style="width:24px">'+anat+'</div>'
+    + '<div class="dp">'
+    + '<div class="dph">'
+      + p1.replace('</svg>','') + b1 + '</svg></div>'
+    + '<div class="dph" style="border-left:1px dashed var(--la)">'
+      + p2.replace('</svg>','') + b2 + '</svg></div>'
+    + '</div></div>';
+  return DCACHE[name];
+}
+
+// ── PROGRAM DATA ──────────────────────────────────────────────────────────────
+var PHASES_DATA = [
+  {phase:'FOUNDATION',focus:'Spinal Decompression + Posture',weeks:'1-2'},
+  {phase:'ADUMU',focus:'Maasai Jump Protocol Begins',weeks:'3-4'},
+  {phase:'LENGTHEN',focus:'Deep Stretch + Hip Opening',weeks:'5-6'},
+  {phase:'INTEGRATE',focus:'Full System + Hang Training',weeks:'7-8'},
+  {phase:'PEAK',focus:'Maximum Decompression + Power',weeks:'9-10'},
+  {phase:'MAINTAIN',focus:'Lock In Your Gains',weeks:'11-12'},
+];
+
+var PROGRAM = {
+  W1D1:{title:'SPINAL RESET',type:'STRETCH',dur:25,blocks:[
+    {n:'Warm-Up',s:'5 min',d:'Easy walking, arm circles, gentle neck rolls. Wake up the spine.'},
+    {n:'Wall Stand',s:'5 min',d:'Back against wall: heels, glutes, shoulders, head all touching. Feel the alignment. This is your target posture.'},
+    {n:'Dead Hang',s:'3 x 30s',d:'Hang from a bar, arms wide. Let gravity decompress every disc. Rest 60s between.'},
+    {n:'Cobra Stretch',s:'3 x 30s',d:'Lie face down, hands under shoulders. Push chest up slowly. Hold. Feel each vertebra extend.'},
+    {n:'Child Pose',s:'2 x 45s',d:'Kneel, sit back on heels, stretch arms forward on floor. The Maasai finish every session here.'},
+    {n:'Cooldown',s:'5 min',d:'Gentle walk, breathe deep. Spine is longer now — protect it.'},
+  ]},
+  W1D2:{title:'POSTURE FOUNDATIONS',type:'POSTURE',dur:30,blocks:[
+    {n:'Warm-Up',s:'5 min',d:'Light movement, shoulder rolls, hip circles.'},
+    {n:'Cat-Cow',s:'3 x 10 reps',d:'On all fours: arch and round the spine slowly. The Maasai stretch every morning like this. 5 seconds each way.'},
+    {n:'Wall Stand',s:'3 x 2 min',d:'Perfect posture against wall. Walk 10 steps keeping the alignment. Return to wall to check.'},
+    {n:'Side Stretch',s:'3 x 30s each',d:'Stand tall, reach one arm overhead and lean. Feel the lateral spine open. Switch sides.'},
+    {n:'Neck Stretch',s:'3 x 20s each',d:'Gently tilt ear to shoulder. Do NOT pull — just let gravity do the work. 4 directions.'},
+    {n:'Tall Posture Walk',s:'10 min',d:'Walk like a Maasai warrior: chin level, chest open, crown of head reaching the sky.'},
+  ]},
+  W1D3:{title:'HIP AND SPINE',type:'STRETCH',dur:25,blocks:[
+    {n:'Warm-Up',s:'5 min',d:'Leg swings, hip circles, gentle torso rotations.'},
+    {n:'Hip Flexor Stretch',s:'3 x 40s each',d:'Kneeling lunge position. Push hips forward gently. Tight hip flexors compress the spine — we fix this.'},
+    {n:'Forward Fold',s:'3 x 45s',d:'Standing, hinge at hips, let head hang heavy. Knees soft. Feel the entire posterior chain lengthen.'},
+    {n:'Spinal Twist',s:'3 x 30s each',d:'Seated twist left then right. Inhale to lengthen, exhale to rotate deeper. Each disc gets space.'},
+    {n:'Deep Squat',s:'3 x 45s',d:'Feet shoulder width, toes out. Drop as low as possible. Hold a post for support. Maasai rest in this position daily.'},
+    {n:'Child Pose',s:'2 x 60s',d:'Final decompression. Arms stretched forward, forehead on floor.'},
+  ]},
+  W1D4:{title:'REST + RECOVERY',type:'REST',dur:15,blocks:[
+    {n:'Sleep Position',s:'Tonight',d:'Sleep on your back with no pillow under your head, OR on your side with a pillow between knees. Never on your stomach. The spine regenerates at night.'},
+    {n:'Tall Posture Walk',s:'20 min',d:'An easy walk focusing on Maasai posture. Chin parallel to ground. Every step is practice.'},
+    {n:'Overhead Reach',s:'3 x 10',d:'Stand against wall, slowly raise arms overhead keeping back flat. Feel the spine elongate with each rep.'},
+  ]},
+  W1D5:{title:'DECOMPRESSION DAY',type:'STRETCH',dur:30,blocks:[
+    {n:'Warm-Up',s:'5 min',d:'Gentle movement to wake up the body.'},
+    {n:'Dead Hang',s:'4 x 30s',d:'Gravity is your friend. Hang completely loose. Between sets, gently sway side to side.'},
+    {n:'Tuck Hang',s:'3 x 20s',d:'From hang, slowly tuck both knees to chest. Hold. This creates traction on the lower spine specifically.'},
+    {n:'Cobra Stretch',s:'4 x 30s',d:'Slow and controlled. Breathe into the lower back. Feel L1 through L5 extending.'},
+    {n:'Superman Hold',s:'3 x 20s',d:'Lie face down, lift arms and legs simultaneously. Strengthens the muscles that hold your spine tall.'},
+    {n:'Child Pose',s:'3 x 60s',d:'Counter-pose to the cobra work. Full spinal decompression.'},
+  ]},
+  W1D6:{title:'CORE FOR HEIGHT',type:'STRENGTH',dur:30,blocks:[
+    {n:'Warm-Up',s:'5 min',d:'Dynamic mobility — leg swings, arm circles, torso rotation.'},
+    {n:'Plank Hold',s:'4 x 30s',d:'Straight spine plank. NOT a curved plank. Think of creating a rigid rod from head to heel. Strong core = tall spine.'},
+    {n:'Glute Bridge',s:'3 x 12',d:'Lie on back, push hips up. Squeezes glutes which decompresses the lumbar spine. Hold 2 seconds at top.'},
+    {n:'Superman Hold',s:'3 x 15',d:'Opposite arm and leg extensions. The erector muscles that keep you upright live here.'},
+    {n:'Side Stretch',s:'3 x 30s each',d:'Reach overhead and lean. Creates space between each rib and the vertebrae they attach to.'},
+    {n:'Spinal Twist',s:'3 x 30s each',d:'Wrings out tension. The Maasai rotate their torso naturally throughout the day — this is your version.'},
+  ]},
+  W1D7:{title:'FULL REST',type:'REST',dur:0,blocks:[
+    {n:'Sleep Position',s:'Tonight',d:'Back or side only. Your discs rehydrate when you sleep — horizontal position allows full expansion. You are literally tallest when you wake up.'},
+    {n:'Posture Reset',s:'Hourly',d:'Every hour, stand tall, take 3 deep breaths into your chest, feel yourself grow. The Maasai do this naturally — make it a habit.'},
+  ]},
+  // Week 2 - more volume
+  W2D1:{title:'ADUMU INTRODUCTION',type:'JUMP',dur:30,blocks:[
+    {n:'Warm-Up',s:'8 min',d:'Jog lightly, high knees, leg swings. The Maasai warm up every morning before the Adumu ceremony.'},
+    {n:'Adumu Prep',s:'3 x 10 jumps',d:'Practice the form first: straight body, land on toes NOT heels. Feel minimal leg activation except glutes. This is key.'},
+    {n:'Adumu Jump',s:'3 x 15 jumps',d:'Explosive vertical jumps, arms raised, land soft on toes. According to Wolff\'s Law, loading the bones stimulates adaptation and growth.'},
+    {n:'Dead Hang',s:'3 x 30s',d:'Immediately after jumping, decompress. The micro-forces on the growth plates need space to respond.'},
+    {n:'Cobra Stretch',s:'3 x 30s',d:'Lay flat, push up. Counter the vertical compression with horizontal extension.'},
+    {n:'Child Pose',s:'2 x 60s',d:'End every session here. The Maasai bow to the earth — this is that movement.'},
+  ]},
+  W2D2:{title:'POSTURE + ALIGNMENT',type:'POSTURE',dur:30,blocks:[
+    {n:'Warm-Up',s:'5 min',d:'Easy movement, shoulder and hip circles.'},
+    {n:'Wall Stand',s:'5 x 2 min',d:'Today, hold 2 minutes straight. Every body part touching: heels, calves, glutes, shoulder blades, head. Chin tucked slightly.'},
+    {n:'Tall Posture Walk',s:'15 min',d:'Walk as if balancing a book on your head. Chest open, core lightly engaged. This is how Maasai warriors cover 20km a day.'},
+    {n:'Neck Stretch',s:'4 x 20s each',d:'Forward, back, left, right. The neck adds 15-20cm of height when properly aligned. Never neglect it.'},
+    {n:'Overhead Reach',s:'3 x 12',d:'Against wall, raise arms slowly. Feel each vertebra stacking.'},
+    {n:'Cooldown',s:'5 min',d:'Easy walk, deep breathing through the nose as the Maasai do.'},
+  ]},
+  W2D3:{title:'DEEP STRETCH SESSION',type:'STRETCH',dur:35,blocks:[
+    {n:'Warm-Up',s:'8 min',d:'This session goes deeper. Take more time warming up.'},
+    {n:'Hip Flexor Stretch',s:'4 x 45s each',d:'The number one height-robber is tight hip flexors causing anterior pelvic tilt. This is your fix.'},
+    {n:'Forward Fold',s:'4 x 60s',d:'Grab opposite elbows, hang like dead weight. Every second adds length to your posterior chain.'},
+    {n:'Side Stretch',s:'4 x 40s each',d:'Lateral spine. Many people have 3-4cm compressed here alone from sitting.'},
+    {n:'Spinal Twist',s:'4 x 40s each',d:'Deepen the rotation each exhale. Feel the thoracic spine open.'},
+    {n:'Child Pose',s:'3 x 60s',d:'The Maasai elders spend significant time in this position. It is not rest — it is medicine.'},
+  ]},
+  W2D4:{title:'REST + REBUILD',type:'REST',dur:10,blocks:[
+    {n:'Sleep Position',s:'Tonight',d:'Maximize your night-time height gain. Flat on back, no pillow under head. Your spine decompresses 1-2cm overnight.'},
+    {n:'Posture Reset',s:'Every hour',d:'Stand, breathe, align. Maasai habit. Height is held or lost through daily posture.'},
+  ]},
+  W2D5:{title:'ADUMU POWER SESSION',type:'JUMP',dur:35,blocks:[
+    {n:'Warm-Up',s:'8 min',d:'Full body activation before the Adumu protocol.'},
+    {n:'Adumu Jump',s:'5 x 20 jumps',d:'Increase volume. Consistent rhythm — like the ceremonial Adumu at Maasai enkiama gatherings. Rest 90s between sets.'},
+    {n:'Tuck Hang',s:'4 x 25s',d:'Pull the knees up after each hang set. Creates traction decompression in the lumbar.'},
+    {n:'Cobra Stretch',s:'4 x 40s',d:'Thoracic extension. Counter the jump compression.'},
+    {n:'Superman Hold',s:'4 x 20s',d:'Erector strengthening. The muscles that literally hold you upright and tall.'},
+    {n:'Child Pose',s:'3 x 60s',d:'Bow to the earth. Maasai close every session this way.'},
+  ]},
+  W2D6:{title:'STRENGTH + LENGTH',type:'STRENGTH',dur:35,blocks:[
+    {n:'Warm-Up',s:'8 min',d:'Full activation protocol.'},
+    {n:'Deep Squat',s:'4 x 60s',d:'Increase hold time. The Maasai squat to cook, to rest, to socialize. This position naturally decompresses the spine.'},
+    {n:'Plank Hold',s:'4 x 40s',d:'Longer holds. The spine strengthens in alignment. A strong spine is a tall spine.'},
+    {n:'Glute Bridge',s:'4 x 15',d:'Stronger glutes = more spinal decompression. Add a 3 second hold at the top.'},
+    {n:'Low Lunge',s:'3 x 50s each',d:'Deep hip flexor stretch combined with spinal length. Feel the compression release with every breath.'},
+    {n:'Side Stretch',s:'4 x 40s each',d:'End with lateral decompression. The final inch often hides here.'},
+  ]},
+  W2D7:{title:'FULL REST',type:'REST',dur:0,blocks:[
+    {n:'Sleep Position',s:'Tonight',d:'Back or side. Every night of good sleep adds to your results. Growth hormone peaks at night.'},
+    {n:'Posture Reset',s:'Hourly',d:'The Maasai maintain perfect posture every waking hour. This is their real secret.'},
+  ]},
+};
+
+// Fill weeks 3-12 from base patterns
+var W_OVERRIDES = {
+  3:{D1:{title:'ADUMU WARRIOR',type:'JUMP',dur:40,blocks:[
+    {n:'Warm-Up',s:'10 min',d:'The Maasai warriors spend 10 minutes dancing before the Adumu — no shortcuts.'},
+    {n:'Adumu Jump',s:'6 x 20 jumps',d:'This is the core of the Maasai height system. Explosive, straight, toes only. The legend says young warriors compete to jump highest. Now you compete with yourself.'},
+    {n:'Dead Hang',s:'4 x 40s',d:'After jump sets, hang immediately. Maximize decompression while the spine is stimulated.'},
+    {n:'Cobra Stretch',s:'4 x 40s',d:'Thoracic extension after compression.'},
+    {n:'Spinal Twist',s:'3 x 40s each',d:'Rotational decompression.'},
+    {n:'Child Pose',s:'3 x 60s',d:'Final bow.'},
+  ]}},
+  5:{D1:{title:'DEEP LENGTHEN',type:'STRETCH',dur:40,blocks:[
+    {n:'Warm-Up',s:'10 min',d:'Full mobility warm-up.'},
+    {n:'Dead Hang',s:'5 x 45s',d:'Your longest hangs yet. The spine is more flexible now — use it.'},
+    {n:'Forward Fold',s:'5 x 60s',d:'You should be noticeably lower than Week 1. The hamstrings are releasing.'},
+    {n:'Hip Flexor Stretch',s:'5 x 50s each',d:'The deep psoas muscle connects spine to femur. As it releases, your full height emerges.'},
+    {n:'Overhead Reach',s:'4 x 15',d:'Slow and controlled. Reach like you\'re trying to touch the ceiling.'},
+    {n:'Child Pose',s:'4 x 60s',d:'Extended holds. The Maasai elders can hold this for 5 minutes.'},
+  ]}},
+  7:{D1:{title:'FULL SYSTEM',type:'JUMP',dur:45,blocks:[
+    {n:'Warm-Up',s:'10 min',d:'Full activation.'},
+    {n:'Adumu Jump',s:'7 x 25 jumps',d:'Peak Adumu volume. You are now doing what Maasai warriors do weekly for their entire lives.'},
+    {n:'Dead Hang',s:'5 x 45s',d:'Peak hang volume. Every second decompresses.'},
+    {n:'Cobra Stretch',s:'5 x 40s',d:'Full thoracic extension.'},
+    {n:'Spinal Twist',s:'4 x 45s each',d:'Rotational freedom.'},
+    {n:'Tall Posture Walk',s:'20 min',d:'Walk after your session. Measure yourself in the morning tomorrow.'},
+  ]}},
+  9:{D1:{title:'MAX DECOMPRESSION',type:'JUMP',dur:50,blocks:[
+    {n:'Warm-Up',s:'10 min',d:'Full warm-up — this is a peak session.'},
+    {n:'Adumu Jump',s:'8 x 25 jumps',d:'Maximum Adumu protocol. This is the same intensity young Maasai warriors train at for the Eunoto ceremony. Respect the tradition.'},
+    {n:'Tuck Hang',s:'5 x 30s',d:'Peak tuck hang. Maximum lumbar traction.'},
+    {n:'Dead Hang',s:'5 x 50s',d:'Your longest yet. Feel the full 33 discs decompressing.'},
+    {n:'Superman Hold',s:'5 x 25s',d:'Peak posterior chain strength.'},
+    {n:'Child Pose',s:'5 x 60s',d:'You\'ve earned this.'},
+  ]}},
+  11:{D1:{title:'MAINTENANCE SYSTEM',type:'JUMP',dur:35,blocks:[
+    {n:'Warm-Up',s:'8 min',d:'Keep the Maasai habit alive.'},
+    {n:'Adumu Jump',s:'4 x 20 jumps',d:'Maintenance volume. The Maasai do this forever. So do you.'},
+    {n:'Dead Hang',s:'3 x 45s',d:'Daily decompression. Non-negotiable.'},
+    {n:'Cobra Stretch',s:'3 x 40s',d:'Daily extension.'},
+    {n:'Tall Posture Walk',s:'20 min',d:'Walk like a Maasai. For the rest of your life.'},
+    {n:'Child Pose',s:'2 x 60s',d:'End every session this way.'},
+  ]}},
+};
+
+// Build full program
+for(var ww=3;ww<=12;ww++){
+  for(var dd=1;dd<=7;dd++){
+    var k = 'W'+ww+'D'+dd;
+    if(!PROGRAM[k]){
+      var srcWeek = ww<=4?2:(ww<=6?2:(ww<=8?2:2));
+      var srcKey = 'W'+srcWeek+'D'+dd;
+      var base = PROGRAM[srcKey];
+      var ov = (W_OVERRIDES[ww]||{})['D'+dd];
+      if(ov){
+        PROGRAM[k] = {title:ov.title, type:ov.type, dur:ov.dur, blocks:ov.blocks};
+      } else if(base) {
+        PROGRAM[k] = base;
+      } else {
+        PROGRAM[k] = {title:'REST',type:'REST',dur:0,blocks:[
+          {n:'Sleep Position',s:'Tonight',d:'Back or side. Spine regenerates at night.'},
+          {n:'Posture Reset',s:'Hourly',d:'Stand tall every hour like a Maasai warrior.'},
+        ]};
+      }
+    }
+  }
+}
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+var S = {
+  view:'home', week:1, day:1, dark:false,
+  activeWorkout:null,
+  done:[], exDone:{},
+  heights:[], jumpHeights:[], standingReach:0, useInches:false,
+};
+
+function save(){
+  try{
+    localStorage.setItem('ad_w',S.week);
+    localStorage.setItem('ad_d',S.day);
+    localStorage.setItem('ad_dk',S.dark?'1':'0');
+    localStorage.setItem('ad_dn',JSON.stringify(S.done));
+    localStorage.setItem('ad_ex',JSON.stringify(S.exDone));
+    localStorage.setItem('ad_ht',JSON.stringify(S.heights));
+    localStorage.setItem('ad_jh',JSON.stringify(S.jumpHeights));
+    localStorage.setItem('ad_sr',S.standingReach||0);
+    localStorage.setItem('ad_ui',S.useInches?'1':'0');
+  }catch(e){}
+}
+
+function load(){
+  try{
+    var w = localStorage.getItem('ad_w'); if(w) S.week = parseInt(w);
+    var d = localStorage.getItem('ad_d'); if(d) S.day = parseInt(d);
+    var dk = localStorage.getItem('ad_dk'); if(dk) S.dark = dk==='1';
+    var dn = localStorage.getItem('ad_dn'); if(dn) S.done = JSON.parse(dn);
+    var ex = localStorage.getItem('ad_ex'); if(ex) S.exDone = JSON.parse(ex);
+    var ht = localStorage.getItem('ad_ht'); if(ht) S.heights = JSON.parse(ht);
+    var jh = localStorage.getItem('ad_jh'); if(jh) S.jumpHeights = JSON.parse(jh);
+    var sr = localStorage.getItem('ad_sr'); if(sr) S.standingReach = parseFloat(sr)||0;
+    var ui = localStorage.getItem('ad_ui'); if(ui) S.useInches = ui==='1';
+  }catch(e){}
+}
+
+/* fmtMs removed - using height tracker */
+
+function toast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg; el.className = 'toast on';
+  setTimeout(function(){ el.className = 'toast'; }, 2200);
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+var app;
+
+function render(){
+  app = document.getElementById('app');
+  if(!app) return;
+  if(S.dark) app.setAttribute('data-dark',''); else app.removeAttribute('data-dark');
+  var html = buildHeader() + buildNav();
+  if(S.activeWorkout) html += buildWorkout();
+  else if(S.view==='home') html += buildHome();
+  else if(S.view==='timer') html += buildTimer();
+  else html += buildInfo();
+  app.innerHTML = html;
+  bind();
+  /* no timer tick needed */
+}
+
+function buildHeader(){
+  var knob = '<div class="tk'+(S.dark?' on':'')+'">'
+    +(S.dark?'<svg width="10" height="10" viewBox="0 0 12 12"><path d="M9 6.5A4 4 0 1 1 5.5 3 3 3 0 0 0 9 6.5Z" fill="var(--bo)"/></svg>'
+           :'<svg width="10" height="10" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.5" fill="var(--bo)"/><g stroke="var(--bo)" stroke-width="1" stroke-linecap="round"><line x1="6" y1=".5" x2="6" y2="2"/><line x1="6" y1="10" x2="6" y2="11.5"/><line x1=".5" y1="6" x2="2" y2="6"/><line x1="10" y1="6" x2="11.5" y2="6"/></g></svg>')
+    +'</div>';
+  return '<div style="margin-bottom:16px;padding-bottom:14px;border-bottom:2px solid var(--in)">'
+    +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">'
+    +'<div>'
+    +'<div class="M" style="font-size:9px;letter-spacing:3px;color:var(--st);margin-bottom:4px">MAASAI GROWTH SYSTEM</div>'
+    +'<div class="D" style="font-size:30px;line-height:.95;color:var(--in)">ADUMU<span style="color:var(--gr)">-12</span></div>'
+    +'<div class="M" style="font-size:10px;margin-top:4px;color:var(--st);letter-spacing:1px">12-Week Height Protocol</div>'
+    +'</div>'
+    +'<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0">'
+    +'<button class="tg" id="themeBtn" aria-label="Toggle theme">'+knob+'</button>'
+    +'<div style="text-align:right">'
+    +'<div class="M" style="font-size:9px;letter-spacing:2px;color:var(--st)">WEEK</div>'
+    +'<div class="D" style="font-size:26px;color:var(--gr);line-height:1">'+(S.week<10?'0':'')+S.week+'</div>'
+    +'<div class="M" style="font-size:9px;color:var(--st)">/ 12</div>'
+    +'</div></div></div></div>';
+}
+
+function buildNav(){
+  var tabs = ['home','timer','info'];
+  var labels = {home:'PROGRAM',timer:'JUMP',info:'GUIDE'};
+  var cur = S.activeWorkout?'home':S.view;
+  return '<div class="nav">'
+    +tabs.map(function(t){
+      return '<button class="nt'+(cur===t?' on':'')+'" data-nav="'+t+'">'+labels[t]+'</button>';
+    }).join('')+'</div>';
+}
+
+function buildHome(){
+  var ph = PHASES_DATA[Math.min(Math.floor((S.week-1)/2), PHASES_DATA.length-1)];
+  var done = S.done.length;
+  var pct = Math.round(done/(12*7)*100);
+  var h = '<div style="margin-bottom:16px">'
+    +'<div style="display:flex;justify-content:space-between;margin-bottom:6px">'
+    +'<span class="M" style="font-size:9px;letter-spacing:2px;color:var(--st)">PROGRESS</span>'
+    +'<span class="M" style="font-size:9px">'+done+'/'+(12*7)+'</span></div>'
+    +'<div class="pb"><div class="pf" style="width:'+pct+'%"></div></div></div>'
+    +'<div class="pc">'
+    +'<div style="position:absolute;right:-8px;top:-18px;font-family:\'Arial Black\',Arial;font-size:90px;color:rgba(255,255,255,.05);line-height:1;pointer-events:none">'+S.week+'</div>'
+    +'<div class="M" style="font-size:9px;letter-spacing:3px;color:var(--gr);margin-bottom:5px;position:relative">'+ph.phase+'</div>'
+    +'<div class="D" style="font-size:17px;line-height:1.1;margin-bottom:6px;position:relative">'+ph.focus+'</div>'
+    +'<div class="M" style="font-size:9px;color:var(--st);letter-spacing:1px;position:relative">WEEKS '+ph.weeks+'</div>'
+    +'</div>'
+    +'<div class="M" style="font-size:9px;letter-spacing:3px;color:var(--st);margin-bottom:10px">THIS WEEK</div>';
+
+  var typeColors = {JUMP:'#2d8a4e',STRETCH:'#1a7a8a',POSTURE:'#6a4a9a',STRENGTH:'#8a4a2a',REST:'#888'};
+  for(var d=1;d<=7;d++){
+    var k = 'W'+S.week+'D'+d;
+    var wo = PROGRAM[k];
+    if(!wo) continue;
+    var isDone = S.done.indexOf(k)>=0;
+    var isToday = d===S.day;
+    var exD = (S.exDone[k]||[]).length;
+    var exT = wo.blocks.length;
+    var cls = 'dc'+(isToday?' td':isDone?' dn':'');
+    var tc = typeColors[wo.type]||'#888';
+    h += '<button class="'+cls+'" data-open="'+k+'">'
+      +'<div class="D" style="font-size:18px;min-width:28px">D'+d+'</div>'
+      +'<div style="flex:1;min-width:0">'
+      +'<div class="M" style="font-size:9px;letter-spacing:1px;color:'+(isToday?'rgba(255,255,255,.8)':'var(--st)')+'">'+wo.type+' · '+wo.dur+'MIN'+(exD>0&&!isDone?' · '+exD+'/'+exT:'')+'</div>'
+      +'<div style="font-size:13px;font-weight:700;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+wo.title+'</div>'
+      +'</div>'
+      +(isDone?'<div style="font-size:14px;font-weight:700">&#10003;</div>':'')
+      +(isToday&&!isDone?'<div class="M" style="font-size:12px;font-weight:700">&#9658;</div>':'')
+      +'</button>';
+  }
+
+  h += '<div class="M" style="font-size:9px;letter-spacing:3px;color:var(--st);margin:18px 0 10px">JUMP TO WEEK</div>'
+    +'<div class="wg">';
+  for(var ww=1;ww<=12;ww++){
+    h += '<button class="wb'+(ww===S.week?' on':'')+'" data-week="'+ww+'">'+(ww<10?ww:''+ww)+'</button>';
+  }
+  h += '</div><button class="btn ol" id="resetBtn" style="width:100%">RESET PROGRAM</button>';
+  return h;
+}
+
+function buildWorkout(){
+  var k = S.activeWorkout;
+  var wo = PROGRAM[k];
+  if(!wo) return '<button class="btn gh" id="backBtn">Back</button><p>Not found</p>';
+  var isDone = S.done.indexOf(k)>=0;
+  var exArr = S.exDone[k]||[];
+  var exD = exArr.length; var exT = wo.blocks.length;
+  var wn = parseInt(k.substring(1,k.indexOf('D')));
+  var dn = parseInt(k.substring(k.indexOf('D')+1));
+  var dots = '';
+  for(var i=0;i<exT;i++) dots += '<div class="dot'+(exArr.indexOf(i)>=0?' on':'')+'"></div>';
+
+  var h = '<button class="btn gh" id="backBtn">&#9668; BACK</button>'
+    +'<div class="M" style="font-size:10px;letter-spacing:2px;color:var(--gr);margin-bottom:4px">WK'+wn+' &middot; D'+dn+' &middot; '+wo.type+'</div>'
+    +'<div class="D" style="font-size:22px;line-height:1;margin-bottom:8px">'+wo.title+'</div>'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">'
+    +'<div class="M" style="font-size:10px;color:var(--st)">'+wo.dur+' MIN &middot; '+exD+'/'+exT+' DONE</div>'
+    +'<div>'+dots+'</div></div>';
+
+  for(var j=0;j<wo.blocks.length;j++){
+    var b = wo.blocks[j];
+    var ck = exArr.indexOf(j)>=0;
+    var chk = ck?'<svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7L6 11 12 3" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
+    h += '<div class="exr'+(ck?' ck':'')+'">'
+      +'<div class="exh" data-tog="'+k+'-'+j+'">'
+      +'<div class="cb'+(ck?' on':'')+'">'+chk+'</div>'
+      +'<div style="flex:1;min-width:0">'
+      +'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px">'
+      +'<div class="D" style="font-size:13px'+(ck?';text-decoration:line-through':'')+'">'+b.n+'</div>'
+      +'<div class="M" style="font-size:10px;color:var(--st);white-space:nowrap;flex-shrink:0">'+b.s+'</div>'
+      +'</div>'
+      +'<div style="font-size:13px;line-height:1.4;color:var(--grit)">'+b.d+'</div>'
+      +'</div></div>'
+      +'<div style="margin-left:40px">'+getDiagram(b.n)+'</div>'
+      +'</div>';
+  }
+
+  h += '<button class="btn pr" id="doneBtn" style="width:100%;margin-top:18px'+(isDone?';opacity:.55':'')+'">'+( isDone?'&#10003; COMPLETED':'MARK COMPLETE')+'</button>';
+  return h;
+}
+
+function buildTimer(){
+  function fmtDate(iso){
+    var d=new Date(iso);
+    var mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return mo[d.getMonth()]+' '+d.getDate()+' '+d.getFullYear();
+  }
+  function getJPBest(){
+    if(!S.jumpHeights.length) return null;
+    var best=S.jumpHeights[0].vert;
+    for(var i=1;i<S.jumpHeights.length;i++){if(S.jumpHeights[i].vert>best)best=S.jumpHeights[i].vert;}
+    return best;
+  }
+  function inToFtIn(inches){
+    var ft=Math.floor(inches/12);
+    var inc=(inches%12).toFixed(1);
+    return ft > 0 ? ft+"' "+inc+'"' : inc+'"';
+  }
+  var jpBest=getJPBest();
+  var sr=S.standingReach||0;
+  var srIn=sr>0?(sr/2.54).toFixed(1):0;
+  var h='';
+
+  // ── SECTION 1: STANDING REACH ─────────────────────────────────────────────
+  h+='<div class="M" style="font-size:9px;letter-spacing:3px;color:var(--st);margin-bottom:8px">1. STANDING REACH</div>';
+  h+='<div style="background:var(--cd);border:2px solid var(--in);padding:14px;margin-bottom:6px">';
+  h+='<div style="font-size:13px;color:var(--grit);line-height:1.5;margin-bottom:12px">Both feet flat on the ground. Reach one arm straight up as high as possible. Measure floor to fingertip.</div>';
+  h+='<div style="display:flex;gap:8px;align-items:center">';
+  h+='<input id="srInput" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 81" value="'+(srIn>0?srIn:'')+'" style="flex:1;background:transparent;border:2px solid var(--in);color:var(--in);padding:14px;font-family:Menlo,monospace;font-size:22px;outline:none"/>';
+  h+='<div class="M" style="font-size:13px;color:var(--st);flex-shrink:0">inches</div>';
+  h+='<button id="saveSrBtn" class="btn pr" style="padding:14px 16px;font-size:12px;flex-shrink:0">'+(sr>0?'UPDATE':'SAVE')+'</button>';
+  h+='</div>';
+  if(sr>0){
+    h+='<div class="M" style="font-size:11px;color:var(--gr);margin-top:8px">SAVED: '+srIn+'" ('+sr.toFixed(1)+'cm)</div>';
+  }
+  h+='</div>';
+
+  // ── SECTION 2: JUMP HEIGHT ────────────────────────────────────────────────
+  h+='<div class="M" style="font-size:9px;letter-spacing:3px;color:var(--st);margin:16px 0 8px">2. JUMP HEIGHT</div>';
+  h+='<div style="background:var(--cd);border:2px solid var(--in);padding:14px;margin-bottom:6px">';
+  h+='<div style="font-size:13px;color:var(--grit);line-height:1.5;margin-bottom:12px">Jump as high as you can and touch a wall. Measure from the floor to where you touched.</div>';
+  h+='<div style="display:flex;gap:8px;align-items:center">';
+  h+='<input id="jpInput" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 101" style="flex:1;background:transparent;border:2px solid var(--in);color:var(--in);padding:14px;font-family:Menlo,monospace;font-size:22px;outline:none"/>';
+  h+='<div class="M" style="font-size:13px;color:var(--st);flex-shrink:0">inches</div>';
+  h+='</div>';
+  h+='</div>';
+
+  // ── SECTION 3: VERTICAL ───────────────────────────────────────────────────
+  h+='<div class="M" style="font-size:9px;letter-spacing:3px;color:var(--st);margin:16px 0 8px">3. YOUR VERT</div>';
+  h+='<div style="background:var(--in);color:var(--bo);padding:20px;margin-bottom:16px;text-align:center">';
+  h+='<div class="M" style="font-size:9px;color:var(--st);margin-bottom:6px">JUMP HEIGHT minus STANDING REACH</div>';
+  h+='<div class="D" id="vertCalc" style="font-size:56px;color:var(--gr);line-height:1">--</div>';
+  h+='<div class="M" id="vertCalcSub" style="font-size:13px;color:var(--st);margin-top:4px"></div>';
+  h+='<button id="logJpBtn" class="btn pr" style="width:100%;margin-top:16px;font-size:13px;display:none">LOG THIS JUMP</button>';
+  h+='</div>';
+
+  // ── PB ────────────────────────────────────────────────────────────────────
+  if(jpBest){
+    var jpBestIn=(jpBest/2.54).toFixed(1);
+    h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">';
+    h+='<div style="background:var(--cd);border:2px solid var(--gr);padding:14px;text-align:center">';
+    h+='<div class="M" style="font-size:9px;color:var(--gr);margin-bottom:4px">PERSONAL BEST</div>';
+    h+='<div class="D" style="font-size:30px;color:var(--gr)">'+jpBestIn+'"</div>';
+    h+='<div class="M" style="font-size:10px;color:var(--st)">'+jpBest.toFixed(1)+' cm</div>';
+    h+='</div>';
+    h+='<div style="background:var(--cd);border:1px solid var(--la);padding:14px;text-align:center">';
+    h+='<div class="M" style="font-size:9px;color:var(--st);margin-bottom:4px">TOTAL LOGGED</div>';
+    h+='<div class="D" style="font-size:30px">'+S.jumpHeights.length+'</div>';
+    h+='<div class="M" style="font-size:10px;color:var(--st)">jumps</div>';
+    h+='</div></div>';
+  }
+
+  // ── HISTORY ───────────────────────────────────────────────────────────────
+  if(S.jumpHeights.length){
+    h+='<div class="M" style="font-size:9px;letter-spacing:3px;color:var(--st);margin-bottom:10px">JUMP HISTORY</div>';
+    for(var ji=0;ji<S.jumpHeights.length;ji++){
+      var je=S.jumpHeights[ji];
+      var jeIn=(je.vert/2.54).toFixed(1);
+      var isB=(je.vert===jpBest);
+      var prevB=null;
+      for(var pi=ji+1;pi<S.jumpHeights.length;pi++){if(!prevB||S.jumpHeights[pi].vert>prevB)prevB=S.jumpHeights[pi].vert;}
+      var diffIn=(prevB&&je.vert>prevB)?('+'+ ((je.vert-prevB)/2.54).toFixed(1)+'"'):'';
+      var pct=jpBest?Math.max(8,Math.round((je.vert/jpBest)*100)):60;
+      h+='<div class="entry-row">';
+      h+='<div style="flex:1;min-width:0">';
+      h+='<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:2px">';
+      h+='<span class="D" style="font-size:20px'+(isB?';color:var(--gr)':'')+'">'+jeIn+'"</span>';
+      h+='<span class="M" style="font-size:11px;color:var(--st)">'+je.vert.toFixed(1)+'cm</span>';
+      if(diffIn){h+='<span class="M" style="font-size:10px;color:var(--gr)">'+diffIn+'</span>';}
+      if(isB){h+='<span class="pb-badge">PB</span>';}
+      h+='</div>';
+      h+='<div class="M" style="font-size:9px;color:var(--st);margin-bottom:4px">'+fmtDate(je.date)+'</div>';
+      h+='<div class="bar-wrap"><div class="bar-fill" style="width:'+pct+'%"></div></div>';
+      h+='</div>';
+      h+='<button class="delJp" data-idx="'+ji+'" style="background:transparent;border:none;color:var(--st);font-size:22px;padding:6px;min-width:36px;min-height:44px">x</button>';
+      h+='</div>';
+    }
+    h+='<button id="clearJumpsBtn" class="btn ol" style="width:100%;margin-top:12px;font-size:11px">CLEAR ALL</button>';
+  }
+
+  return h;
+}
+
+
+function buildInfo(){
+  function fmtDateShort(iso){
+    var d=new Date(iso);
+    return (d.getMonth()+1)+'/'+(d.getDate());
+  }
+  function inchStr(cm){ return (cm/2.54).toFixed(1)+'"'; }
+
+  var h='<div class="M" style="font-size:9px;letter-spacing:3px;color:var(--st);margin-bottom:14px">JUMP PROGRESS</div>';
+
+  var jumps=S.jumpHeights||[];
+
+  if(jumps.length<2){
+    h+='<div style="padding:40px;border:2px dashed var(--la);text-align:center;font-family:Menlo,monospace;font-size:11px;color:var(--st);margin-bottom:20px">LOG 2+ JUMPS TO SEE YOUR CURVE</div>';
+  } else {
+    // build data oldest->newest
+    var data=[];
+    for(var di=jumps.length-1;di>=0;di--) data.push(jumps[di]);
+
+    var minV=data[0].vert, maxV=data[0].vert;
+    for(var vi=1;vi<data.length;vi++){
+      if(data[vi].vert<minV) minV=data[vi].vert;
+      if(data[vi].vert>maxV) maxV=data[vi].vert;
+    }
+    var vRange=maxV-minV||1;
+    var vPad=vRange*0.15;
+    var vMin=minV-vPad;
+    var vMax=maxV+vPad;
+    var vSpan=vMax-vMin;
+
+    var W=300, H=150, pL=36, pR=10, pT=14, pB=28;
+    var plotW=W-pL-pR, plotH=H-pT-pB;
+    var n=data.length;
+
+    // compute positions
+    var xs=[], ys=[];
+    for(var pi=0;pi<n;pi++){
+      xs.push(pL + (n===1?plotW/2:(pi/(n-1))*plotW));
+      ys.push(pT + plotH - ((data[pi].vert-vMin)/vSpan)*plotH);
+    }
+
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:var(--cd);border:1px solid var(--la)">';
+
+    // grid lines - 4 rows
+    for(var gi=0;gi<=3;gi++){
+      var gv=vMin+(vSpan/3)*gi;
+      var gy=pT+plotH-((gv-vMin)/vSpan)*plotH;
+      svg+='<line x1="'+pL+'" y1="'+gy+'" x2="'+(W-pR)+'" y2="'+gy+'" stroke="var(--la)" stroke-width="0.5"/>';
+      svg+='<text x="'+(pL-3)+'" y="'+(gy+3)+'" font-size="7" fill="var(--st)" text-anchor="end" font-family="monospace">'+(gv/2.54).toFixed(0)+'"</text>';
+    }
+
+    // area fill
+    var area='M '+xs[0]+' '+(pT+plotH);
+    for(var ai=0;ai<n;ai++) area+=' L '+xs[ai]+' '+ys[ai];
+    area+=' L '+xs[n-1]+' '+(pT+plotH)+' Z';
+    svg+='<path d="'+area+'" fill="'+GR+'" fill-opacity="0.15"/>';
+
+    // line
+    var line='M '+xs[0]+' '+ys[0];
+    for(var li=1;li<n;li++) line+=' L '+xs[li]+' '+ys[li];
+    svg+='<path d="'+line+'" fill="none" stroke="'+GR+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+
+    // dots + labels
+    for(var ii=0;ii<n;ii++){
+      var isBest=(data[ii].vert===maxV);
+      svg+='<circle cx="'+xs[ii]+'" cy="'+ys[ii]+'" r="'+(isBest?4:2.5)+'" fill="'+GR+'" stroke="var(--bo)" stroke-width="1.5"/>';
+      if(isBest){
+        svg+='<text x="'+xs[ii]+'" y="'+(ys[ii]-7)+'" font-size="8" fill="'+GR+'" text-anchor="middle" font-family="monospace" font-weight="700">'+(data[ii].vert/2.54).toFixed(1)+'"</text>';
+      }
+      if(n<=8||ii===0||ii===n-1){
+        svg+='<text x="'+xs[ii]+'" y="'+(H-4)+'" font-size="7" fill="var(--st)" text-anchor="middle" font-family="monospace">'+fmtDateShort(data[ii].date)+'</text>';
+      }
+    }
+
+    // axes
+    svg+='<line x1="'+pL+'" y1="'+pT+'" x2="'+pL+'" y2="'+(pT+plotH)+'" stroke="var(--in)" stroke-width="0.7"/>';
+    svg+='<line x1="'+pL+'" y1="'+(pT+plotH)+'" x2="'+(W-pR)+'" y2="'+(pT+plotH)+'" stroke="var(--in)" stroke-width="0.7"/>';
+    svg+='</svg>';
+
+    h+='<div style="margin-bottom:14px">'+svg+'</div>';
+
+    // stats
+    var first=data[0].vert, last=data[n-1].vert;
+    var gainIn=((last-first)/2.54).toFixed(1);
+    var gainColor=parseFloat(gainIn)>=0?'var(--gr)':'#c0392b';
+    h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:20px">';
+    h+='<div style="background:var(--cd);border:1px solid var(--la);padding:12px;text-align:center">';
+    h+='<div class="D" style="font-size:18px;color:var(--gr)">'+inchStr(first)+'</div>';
+    h+='<div class="M" style="font-size:8px;color:var(--st)">FIRST</div></div>';
+    h+='<div style="background:var(--cd);border:2px solid var(--gr);padding:12px;text-align:center">';
+    h+='<div class="D" style="font-size:18px;color:var(--gr)">'+inchStr(maxV)+'</div>';
+    h+='<div class="M" style="font-size:8px;color:var(--st)">BEST</div></div>';
+    h+='<div style="background:var(--cd);border:1px solid var(--la);padding:12px;text-align:center">';
+    h+='<div class="D" style="font-size:18px;color:'+gainColor+'">'+(parseFloat(gainIn)>=0?'+':'')+gainIn+'"</div>';
+    h+='<div class="M" style="font-size:8px;color:var(--st)">GAINED</div></div>';
+    h+='</div>';
+  }
+
+  // info cards
+  h+='<div class="M" style="font-size:9px;letter-spacing:3px;color:var(--st);margin-bottom:10px">THE MAASAI METHOD</div>';
+  var cards=[
+    {t:'THE ADUMU JUMP',b:'Adumu is the ceremonial jumping dance where Maasai warriors compete for height. Performed straight-bodied, landing on toes only. Creates micro-tension on bones (Wolff\'s Law) and stimulates the growth axis.'},
+    {t:'SPINAL DECOMPRESSION',b:'You lose 1-2cm daily from gravity and sitting. The Maasai recover this through hanging, squatting, and walking upright. Dead hangs and forward folds are your tools.'},
+    {t:'POSTURE = HEIGHT',b:'Forward head posture costs 2-3cm. Rounded shoulders cost 2 more. The Wall Stand recreates the natural cervical alignment the Maasai develop carrying loads on their heads.'},
+    {t:'SLEEP IS MEDICINE',b:'Human growth hormone peaks during deep sleep. Sleep on your back or side on a firm surface. Your spinal discs rehydrate fully horizontal. You are tallest every morning.'},
+    {t:'WOLFF\'S LAW',b:'Bone adapts to forces placed on it. The Adumu jump creates controlled axial loading on the spine and legs. The body responds by reinforcing and maintaining bone structure.'},
+  ];
+  for(var ci=0;ci<cards.length;ci++){
+    h+='<div class="info-card"><div class="D" style="font-size:12px;color:var(--gr);margin-bottom:5px">'+cards[ci].t+'</div>';
+    h+='<div style="font-size:13px;line-height:1.5;color:var(--grit)">'+cards[ci].b+'</div></div>';
+  }
+  return h;
+}
+
+
+function bind(){
+  function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
+  function ons(sel,fn){
+    var els=document.querySelectorAll(sel);
+    for(var i=0;i<els.length;i++){
+      (function(el){el.onclick=function(){fn(el);};})(els[i]);
+    }
+  }
+
+  on('themeBtn',function(){S.dark=!S.dark;save();render();});
+  on('backBtn',function(){S.activeWorkout=null;render();});
+  on('resetBtn',function(){
+    if(!confirm('Reset all progress?')) return;
+    S.week=1;S.day=1;S.done=[];S.exDone={};save();render();
+  });
+  on('doneBtn',function(){
+    var k=S.activeWorkout;
+    if(S.done.indexOf(k)<0) S.done.push(k);
+    if(S.day<7) S.day++;
+    else if(S.week<12){S.week++;S.day=1;}
+    S.activeWorkout=null;save();render();toast('SESSION COMPLETE +');
+  });
+
+  ons('[data-nav]',function(el){S.activeWorkout=null;S.view=el.getAttribute('data-nav');render();});
+  ons('[data-open]',function(el){S.activeWorkout=el.getAttribute('data-open');render();});
+  ons('[data-week]',function(el){S.week=parseInt(el.getAttribute('data-week'));save();render();});
+
+  // ── LIVE VERT CALC ───────────────────────────────────────────────────────
+  function refreshVert(){
+    var jpInp=document.getElementById('jpInput');
+    var vertEl=document.getElementById('vertCalc');
+    var vertSub=document.getElementById('vertCalcSub');
+    var logBtn=document.getElementById('logJpBtn');
+    if(!jpInp||!vertEl) return;
+    var jumpIn=parseFloat(jpInp.value);
+    var srIn=S.standingReach>0?(S.standingReach/2.54):0;
+    if(jumpIn>0 && srIn>0 && jumpIn>srIn){
+      var vertIn=jumpIn-srIn;
+      vertEl.textContent=vertIn.toFixed(1)+'"';
+      if(vertSub) vertSub.textContent=(vertIn*2.54).toFixed(1)+' cm';
+      if(logBtn) logBtn.style.display='block';
+    } else {
+      vertEl.textContent='--';
+      if(vertSub) vertSub.textContent='';
+      if(logBtn) logBtn.style.display='none';
+    }
+  }
+  var jpInp=document.getElementById('jpInput');
+  if(jpInp){
+    jpInp.addEventListener('input',refreshVert);
+    jpInp.addEventListener('keyup',refreshVert);
+  }
+  refreshVert();
+
+  on('saveSrBtn',function(){
+    var inp=document.getElementById('srInput');
+    if(!inp) return;
+    var valIn=parseFloat(inp.value);
+    if(!valIn||valIn<=0){toast('ENTER YOUR STANDING REACH');return;}
+    var cm=valIn*2.54;
+    if(cm<80||cm>310){toast('CHECK YOUR REACH VALUE');return;}
+    S.standingReach=cm;
+    save();render();
+    toast('REACH SAVED: '+valIn.toFixed(1)+'"');
+  });
+
+  on('logJpBtn',function(){
+    var inp=document.getElementById('jpInput');
+    if(!inp) return;
+    var jumpIn=parseFloat(inp.value);
+    if(!jumpIn||jumpIn<=0){toast('ENTER YOUR JUMP HEIGHT');return;}
+    var sr=S.standingReach||0;
+    if(!sr){toast('SET STANDING REACH FIRST');return;}
+    var srIn=sr/2.54;
+    if(jumpIn<=srIn){toast('JUMP MUST BE HIGHER THAN YOUR REACH');return;}
+    var vertIn=jumpIn-srIn;
+    if(vertIn>80){toast('THAT SEEMS TOO HIGH - CHECK VALUES');return;}
+    var vertCm=vertIn*2.54;
+    var jumpCm=jumpIn*2.54;
+    var oldBest=null;
+    for(var bi=0;bi<S.jumpHeights.length;bi++){if(!oldBest||S.jumpHeights[bi].vert>oldBest)oldBest=S.jumpHeights[bi].vert;}
+    S.jumpHeights.unshift({vert:vertCm,overall:jumpCm,date:new Date().toISOString()});
+    inp.value='';
+    save();render();
+    if(!oldBest||vertCm>oldBest) toast('NEW PB! '+vertIn.toFixed(1)+'"');
+    else toast('JUMP LOGGED: '+vertIn.toFixed(1)+'"');
+  });
+
+  var delBtns=document.querySelectorAll('.delJp');
+  for(var di=0;di<delBtns.length;di++){
+    (function(btn){
+      btn.onclick=function(){
+        var idx=parseInt(btn.getAttribute('data-idx'));
+        S.jumpHeights.splice(idx,1);save();render();
+      };
+    })(delBtns[di]);
+  }
+  on('clearJumpsBtn',function(){
+    if(!confirm('Clear all jump history?'))return;
+    S.jumpHeights=[];save();render();
+  });
+
+  ons('[data-tog]',function(el){
+    var raw=el.getAttribute('data-tog');
+    var di=raw.lastIndexOf('-');
+    var wk=raw.substring(0,di);
+    var idx=parseInt(raw.substring(di+1));
+    var arr=S.exDone[wk]||[];
+    var pos=arr.indexOf(idx);
+    if(pos>=0) arr.splice(pos,1); else arr.push(idx);
+    S.exDone[wk]=arr;save();render();
+  });
+}
+
+// ── BOOT ──────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function(){
+  var jb = document.getElementById('jsblock');
+  if(jb) jb.style.display = 'none';
+  load();
+  render();
+});
+// Also hide jsblock immediately if script runs (means JS is working)
+(function(){
+  var jb = document.getElementById('jsblock');
+  if(jb) jb.style.display = 'none';
+})();
+</script>
+</body>
+</html>
